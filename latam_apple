@@ -1,0 +1,77 @@
+// Latin American keyboard layout for Apple MacBook computers
+// Based on latam(basic) with Mac-specific adjustments
+//
+// Physical keyboard: MacBook Pro ISO Spanish (Latin American)
+// Keyboard driver: spi-hid-apple-of (Apple SPI HID transport)
+//
+// Key fixes over standard latam(basic):
+//   - <AD11>  dead_acute (not dead_grave on some configs)
+//   - <AE12>  ¿ without shift, ¡ with shift (explicit)
+//   - <AE03>  shift+3 = # (explicit)
+//   - <LSGT>  ISO key between Left Shift and Z (Mac ISO)
+//
+// Mac AltGr (Option) additions over standard latam:
+//   AltGr+Q = @      (at sign)
+//   AltGr+E = €      (euro, via latin(type4))
+//   AltGr+C = ç      (c-cedilla)
+//   AltGr+N = ~      (tilde)
+
+// -------------------------------------------------------------------
+// Basic variant (with dead keys)
+// -------------------------------------------------------------------
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+
+    include "latam(basic)"
+
+    name[Group1] = "Spanish (Latin American, Mac)";
+
+    // ISO key between Left Shift and Z — explicitly defined for Mac
+    key <LSGT> { [ less, greater, guillemotleft, guillemotright ] };
+
+    // Accent key: dead_acute (not dead_grave)
+    key <AD11> { [ dead_acute, dead_diaeresis, bracketleft, dead_abovering ] };
+
+    // ¿ without shift, ¡ with shift (explicit)
+    key <AE12> { [ questiondown, exclamdown, dead_cedilla, dead_ogonek ] };
+
+    // shift+3 = # (explicit)
+    key <AE03> { [ 3, numbersign, periodcentered, sterling ] };
+
+    // Mac Option key mappings
+    key <AD01> { [ q, Q, at,         Greek_OMEGA ] };  // AltGr+Q = @
+    key <AB03> { [ c, C, ccedilla,   Ccedilla    ] };  // AltGr+C = ç
+    key <AB06> { [ n, N, asciitilde, dead_tilde  ] };  // AltGr+N = ~
+};
+
+// -------------------------------------------------------------------
+// No dead keys
+// -------------------------------------------------------------------
+partial alphanumeric_keys
+xkb_symbols "nodeadkeys" {
+
+    include "latam(nodeadkeys)"
+
+    name[Group1] = "Spanish (Latin American, Mac, no dead keys)";
+
+    key <LSGT> { [ less, greater, guillemotleft, guillemotright ] };
+    key <AD01> { [ q, Q, at,        Greek_OMEGA  ] };
+    key <AB03> { [ c, C, ccedilla,  Ccedilla     ] };
+    key <AB06> { [ n, N, asciitilde, asciitilde  ] };
+};
+
+// -------------------------------------------------------------------
+// Dead tilde variant
+// -------------------------------------------------------------------
+partial alphanumeric_keys
+xkb_symbols "deadtilde" {
+
+    include "latam(deadtilde)"
+
+    name[Group1] = "Spanish (Latin American, Mac, dead tilde)";
+
+    key <LSGT> { [ less, greater, guillemotleft, guillemotright ] };
+    key <AD01> { [ q, Q, at,        Greek_OMEGA ] };
+    key <AB03> { [ c, C, ccedilla,  Ccedilla    ] };
+    key <AB06> { [ n, N, dead_tilde, dead_tilde ] };
+};
